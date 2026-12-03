@@ -3,7 +3,7 @@
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
   outputs = { self, ... }@inputs:
@@ -11,20 +11,14 @@
       (system:
         let
           pkgs = import inputs.nixpkgs { inherit system; };
-          erlangVersion = "24";
-          erlang = pkgs.beam.interpreters."erlangR${erlangVersion}";
-          erlangPackages = pkgs.beam.packages."erlangR${erlangVersion}";
         in
         {
-          devShell = pkgs.mkShell rec {
+          devShells.default = pkgs.mkShell rec {
             name = "shc-playground";
             buildInputs = [
-              pkgs.nixFlakes
-              erlang
-              erlangPackages.elixir_1_12
-              erlangPackages.elixir_ls
+              pkgs.beamPackages.elixir
+              pkgs.beamPackages.elixir-ls
             ];
-            _PATH = "${erlangPackages.elixir_ls}/lib";
           };
         }));
 }
