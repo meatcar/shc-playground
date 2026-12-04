@@ -3,7 +3,8 @@
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nix-templates.url = "github:meatcar/nix-templates/release-26.11";
+    nixpkgs.follows = "nix-templates/nixpkgs";
   };
 
   outputs = { self, ... }@inputs:
